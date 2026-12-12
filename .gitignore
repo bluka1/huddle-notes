@@ -21,13 +21,6 @@ out/
 .claude/settings.local.json
 .claude/settings.json
 
-# Supabase local dev
-# Sprint Zero users bring their own hosted Supabase project.
-# If someone runs `supabase init` locally, ignore the generated state:
-.supabase/
-supabase/.branches/
-supabase/.temp/
-
 # Huddle Notes build: code and specs are committed; runtime data is not.
 # Recordings and the database hold real meeting audio and accounts.
 /server/data/
@@ -77,14 +70,5 @@ tmp/
 plan.md
 .notes/
 
-# Presenter UI runtime state (status writes per phase, captured creds, server PID, etc.)
+# Sprint Zero pipeline runtime state (written if /sprint-zero is re-run)
 .sprint-zero/
-
-# Presenter UI build output (committed source lives in presenter/src and presenter/server)
-presenter/dist/
-presenter/node_modules/
-# Worked example: committed build output copied from a real run. Keep its
-# dependencies and database out; keep its seed file in (the seed script reads it).
-examples/**/node_modules/
-examples/**/*.db
-!examples/ghost-lite/.sprint-zero/
