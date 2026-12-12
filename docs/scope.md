@@ -21,7 +21,7 @@ Real email + password auth and real data in SQLite, with the record → transcri
 
 ## Core loop
 
-A user signs up and logs in, starts a local recording in Chrome for any meeting (Zoom, Meet, Teams) by sharing the meeting tab plus their microphone (mic and tab recorded as separate tracks), stops it, and gets a speaker-labelled transcript and notes with a summary and action items. The meeting is saved to their list and can be reopened later.
+A user signs up and logs in, starts a local recording in Chrome for a meeting held in a Chrome tab (Google Meet, or the Zoom or Teams web client) by sharing the meeting tab plus their microphone (mic and tab recorded as separate tracks), stops it, and gets a speaker-labelled transcript and notes with a summary and action items. The meeting is saved to their list and can be reopened later.
 
 ## Processing requirements
 

@@ -134,12 +134,10 @@ input:focus, select:focus { outline: 2px solid #c7d2fe; border-color: var(--acce
 .steps { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1rem; font-size: 1.05rem; }
 .steps li { display: flex; gap: 1rem; align-items: center; }
 .step-num { display: inline-grid; place-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--text); color: #fff; font-weight: 600; flex-shrink: 0; }
-.logos { text-align: center; }
-.logo-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 3rem; margin-top: 1rem; font-size: 1.4rem; font-weight: 700; color: #9ca3af; letter-spacing: -0.02em; }
 .final-cta { text-align: center; display: grid; gap: 0.5rem; justify-items: center; }
 .final-cta h2 { font-size: 2.6rem; }
 .lp-footer { padding-top: 4rem; padding-bottom: 2rem; border-top: 1px solid var(--border); }
-.footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 2rem; }
+.footer-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-bottom: 2rem; }
 .footer-grid a { display: block; color: var(--muted); font-size: 0.9rem; margin-bottom: 0.4rem; }
 .footer-head { font-weight: 600; margin: 0 0 0.6rem; }
 @media (max-width: 800px) {

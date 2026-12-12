@@ -4,11 +4,11 @@ _Built with Sprint Zero. Reference: Circleback. Level: MVP._
 
 ## 1. Problem statement
 
-People who spend their day in calls on Zoom, Google Meet and Microsoft Teams lose decisions and follow-ups because they cannot take notes and take part at the same time. Hosted notetakers solve this by sending a bot into the call or uploading the audio to someone else's cloud, which many people and companies are not comfortable with. Huddle Notes gives a single user the same outcome (a speaker-labelled transcript, a summary and action items) with recording and transcription that happen entirely on their own machine, working with any meeting they can open in Chrome.
+People who spend their day in calls on Zoom, Google Meet and Microsoft Teams lose decisions and follow-ups because they cannot take notes and take part at the same time. Hosted notetakers solve this by sending a bot into the call or uploading the audio to someone else's cloud, which many people and companies are not comfortable with. Huddle Notes gives a single user the same outcome (a speaker-labelled transcript, a summary and action items) with recording and transcription that happen entirely on their own machine, working with any meeting held in a Chrome tab: Google Meet, or the Zoom or Teams web client. Desktop meeting apps are not supported.
 
 ## 2. Goals
 
-- Enable a signed-in user to start recording any browser meeting in under 3 clicks (Start → pick the meeting tab → Share).
+- Enable a signed-in user to start recording a meeting held in a Chrome tab in under 3 clicks (Start → pick the meeting tab → Share).
 - Enable a user to get a speaker-labelled transcript, a summary and action items for a 30-minute meeting without any API key, with the meeting visible in their list with a "processing" status the moment they stop recording.
 - Produce notes in the same language the meeting was held in, for every language the recorder offers (including Croatian), whether detected automatically or chosen by the user. The app never guesses a language.
 - Let a user reopen any past meeting and see the same transcript and notes, after logging out and back in.

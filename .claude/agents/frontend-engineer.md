@@ -137,9 +137,9 @@ The landing page is the first thing the PM shows in a demo. It needs to feel lik
 2. **Hero** — one-line bold headline that names the product's core promise (derive it from the PRD's "what we're building and why" section). One sub-headline sentence underneath. Primary CTA button "Get started — it's free" → `/signup`. Secondary text link "Log in" → `/login`. No stock illustration; use a stylised UI mockup (a styled `<div>` representing the product's hero screen — for a CRM this would be a kanban-like card grid).
 3. **Three-up feature row** — three short feature cards. Pull the three most important features from the PRD's user stories. Each card: small icon (use a unicode glyph or simple SVG, no icon library), one-line title, two-line description.
 4. **"How it works" section** — three numbered steps describing the core loop named in `docs/scope.md`. One sentence per step.
-5. **Social proof strip** — five fake-but-believable company logos as text wordmarks in muted grey ("Trusted by teams at Northwind, Acme, Globex, Initech, Hooli"). Make it look like a logo bar even though it's text.
-6. **Final CTA section** — large headline ("Ready to ship?"), subline, big "Get started" button → `/signup`.
-7. **Footer** — three columns (Product, Company, Resources) with placeholder links (use `#` hrefs). Copyright line at the bottom with the current year.
+5. **No social proof.** Never invent customers, logos, testimonials, user counts or ratings: a demo page must not claim things that are not true.
+6. **Final CTA section** — a plain headline about the product's core promise, subline, big "Get started" button → `/signup`.
+7. **Footer** — links that work only (in-page anchors, `/login`, `/signup`); no `#` placeholder links. Copyright line at the bottom with the current year.
 
 **Design rules:**
 

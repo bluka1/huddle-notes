@@ -226,7 +226,6 @@ Speakers, segments and action items are child records of a meeting. They are ret
 
 **Purpose:** Re-run processing for a meeting, typically one with `status: "failed"`.
 **Auth:** required
-**Request body:** none
 **Request body:** optional.
 ```json
 { "language": "hr" }
@@ -294,7 +293,7 @@ This section is binding on behaviour, not on internal code structure.
 - `PUT` returns `200 OK` with the updated resource.
 - `DELETE` returns `204 No Content`.
 - Error responses use the shape `{ "error": "short_code", "message": "Human readable." }`. The frontend shows `message` verbatim.
-- Optional env vars, none required: `PORT` (3001), `JWT_SECRET`, `DB_PATH` (`server/data.db`), `WHISPER_MODEL`, `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`. The server loads `server/.env` if present (via `dotenv`), and a `server/.env.example` documents them.
+- Optional env vars, none required: `PORT` (3001), `JWT_SECRET`, `DB_PATH` (`server/data.db`), `WHISPER_MODEL`, `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, `DIARIZATION_THRESHOLD` (speaker clustering threshold, default 0.5). The server loads `server/.env` if present (via `dotenv`), and a `server/.env.example` documents them.
 
 ## What agents must NOT do
 

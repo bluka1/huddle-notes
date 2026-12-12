@@ -13,8 +13,6 @@ const STEPS = [
   'Click "Stop recording" and get a transcript, summary and action items you can reopen any time.',
 ];
 
-const LOGOS = ['Northwind', 'Acme', 'Globex', 'Initech', 'Hooli'];
-
 function Mockup() {
   const lines = [
     ['00:04', 'Me', 'Let\'s lock the pilot scope today.'],
@@ -92,15 +90,8 @@ export default function LandingPage() {
       </section>
 
       <section className="lp-section">
-        <div className="lp-inner logos">
-          <p className="muted small">Trusted by teams at</p>
-          <div className="logo-row">{LOGOS.map((l) => <span key={l}>{l}</span>)}</div>
-        </div>
-      </section>
-
-      <section className="lp-section lp-alt">
         <div className="lp-inner final-cta">
-          <h2>Ready to ship?</h2>
+          <h2>Get notes from your next meeting</h2>
           <p className="muted">Your next meeting can have notes in minutes.</p>
           <Link to="/signup" className="btn primary large" data-testid="footer-cta-signup">Get started</Link>
         </div>
@@ -108,12 +99,16 @@ export default function LandingPage() {
 
       <footer className="lp-section lp-footer">
         <div className="lp-inner footer-grid">
-          {[['Product', ['Features', 'Changelog']], ['Company', ['About', 'Contact']], ['Resources', ['Docs', 'Privacy']]].map(([head, links]) => (
-            <div key={head}>
-              <p className="footer-head">{head}</p>
-              {links.map((l) => <a key={l} href="#">{l}</a>)}
-            </div>
-          ))}
+          <div>
+            <p className="footer-head">Huddle Notes</p>
+            <a href="#features">Features</a>
+            <a href="#how">How it works</a>
+          </div>
+          <div>
+            <p className="footer-head">Account</p>
+            <Link to="/login">Log in</Link>
+            <Link to="/signup">Sign up</Link>
+          </div>
         </div>
         <p className="lp-inner muted small">© {new Date().getFullYear()} Huddle Notes</p>
       </footer>

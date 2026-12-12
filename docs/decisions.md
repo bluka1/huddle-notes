@@ -203,8 +203,8 @@ Huddle Notes is a simplified, local-first take on Circleback. Circleback has thr
 - **We chose:** "Chrome" on `/record` means a Chromium-based browser (`navigator.userAgentData` brand "Google Chrome" or "Chromium") that supports `getDisplayMedia` and `audio/webm;codecs=opus` recording. Firefox and Safari see "Recording requires Google Chrome" with "Start recording" disabled.
 - **Reason:** Playwright's bundled Chromium reports the brand "Chromium", not "Google Chrome". A strict Chrome check would disable the recorder in QA's browser. Edge and Brave also work for tab capture, so blocking them adds nothing.
 
-- **We chose:** If the upload after "Stop recording" fails, the recorded audio is kept in memory and the page offers "Try upload again". Navigating to another screen inside the app while recording discards the recording and releases the microphone and tab. The `beforeunload` warning only covers closing or reloading the tab.
-- **Reason:** A failed upload should not lose the meeting. Blocking in-app navigation would need a data router, which is more than MVP needs.
+- **We chose:** If the upload after "Stop recording" fails, the recorded audio is kept in memory and the page offers "Try upload again". While recording, the app asks for confirmation before navigating to another screen inside the app, and the `beforeunload` warning covers closing or reloading the tab.
+- **Reason:** A failed upload or a stray click should not lose the meeting. The recording is the core loop's only input, and it cannot be recovered once discarded.
 
 - **We chose:** The landing page at `/` links to "Features" and "How it works" instead of "Pricing", and styling is one plain CSS file rather than Tailwind.
 - **Reason:** Payments are excluded, so there is no pricing to show. Plain CSS keeps the client to three runtime dependencies (react, react-dom, react-router-dom).
@@ -224,6 +224,15 @@ Huddle Notes is a simplified, local-first take on Circleback. Circleback has thr
 - **Re-seeding keeps the demo user's token version.** A new demo user starts at `token_version: 0`. Re-running the seed does not reset it, so tokens revoked by an earlier logout stay revoked.
 - **The fallback seed meeting's notes are produced by the real extractive fallback**, so the demo shows exactly what users without an OpenRouter key get.
 - **Upload limit.** 413 applies to any single file over 500 MB and to a mic plus tab total over 500 MB.
+
+## Known limitations
+
+- **Auto-detect can misidentify Croatian.** In a real test, Croatian speech was detected as German with p=0.96 by `whisper-small`. For non-English meetings, choose the language on the recorder instead of "Auto-detect".
+- **Speaker separation is untested on real Croatian calls.** The diarization embedding model was trained mostly on Chinese speech. It separated speakers correctly on generated English test audio, but has not been tried on a real multi-speaker Croatian meeting. If it fails, tab lines fall back to "Others".
+- **Long meetings are untested for speed.** Whisper runs on the CPU. Meetings of 30 minutes or more have not been measured and may take many minutes to process.
+- **Echo without headphones.** Remote speech picked up by the microphone can appear again as "Me" lines (see "Echo handling and the headphones hint").
+- **Very short real phrases can be dropped.** A lone "Thank you" or "Hvala" is filtered as a likely Whisper hallucination.
+- **Notes with an OpenRouter key leave the machine.** The transcript text is sent to OpenRouter and the model provider; audio never is.
 
 ## What we'd add next
 
