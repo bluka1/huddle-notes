@@ -28,17 +28,16 @@ out/
 supabase/.branches/
 supabase/.temp/
 
-# Generated run artifacts
-# These are produced per user run and should not be committed from the root
-# of the repo. The exception is examples/mini-twenty/, which IS committed.
-/server/
-/client/
-/docs/scope.md
-/docs/reference-brief.md
-/docs/prd.md
-/docs/decisions.md
-/docs/user-stories.md
-/docs/api-contract.md
+# Huddle Notes build: code and specs are committed; runtime data is not.
+# Recordings and the database hold real meeting audio and accounts.
+/server/data/
+/server/data.db
+/server/data.db-shm
+/server/data.db-wal
+# Whisper and diarization models (~560 MB): `npm run download-models`
+/server/models/
+/server/test/fixtures/
+.playwright-mcp/
 
 # Logs
 logs/
